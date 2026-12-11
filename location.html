@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Location</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #101827;
+  color: white;
+  padding: 20px;
+}
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  line-height: 2;
+}
+h2 {color: #38bdf8;}
+</style>
+</head>
+<body>
+
+<h2>📍 Your Location</h2>
+<div class="card" id="result">
+Loading Location...
+</div>
+
+<script>
+function showLocation(data) {
+  const box = document.getElementById("result");
+
+  if (!data || data.error) {
+    box.textContent = "Location not available";
+    return;
+  }
+
+  const fields = [
+    ["IP", data.ip],
+    ["City", data.city],
+    ["Country", data.country_name],
+    ["Region", data.region],
+    ["Postal", data.postal],
+    ["Timezone", data.timezone],
+    ["ISP", data.org]
+  ];
+
+  box.replaceChildren();
+
+  fields.forEach(([name, value]) => {
+    const p = document.createElement("p");
+    p.textContent = name + ": " + (value || "N/A");
+    box.appendChild(p);
+  });
+}
+
+const script = document.createElement("script");
+script.src = "https://ipapi.co/jsonp/?callback=showLocation";
+script.onerror = function() {
+  document.getElementById("result").textContent =
+    "Server connection failed";
+};
+document.head.appendChild(script);
+</script>
+
+</body>
+</html>
